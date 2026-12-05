@@ -21,7 +21,7 @@ window.SITE = {
 
     // Optional: a form service URL (e.g. https://formspree.io/f/xxxxxxx).
     // When this is set AND endpointTested is true, the real form appears.
-    formEndpoint: "",
+    formEndpoint: "https://formsubmit.co/ajax/lockedinsuperedits@gmail.com",
     // Set to true only after you've sent a test inquiry and received it.
     endpointTested: false
   },

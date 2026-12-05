@@ -23,7 +23,7 @@
 
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/rig-body.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=20261204b">
+<link rel="stylesheet" href="css/site.css?v=20261204c">
 <script>
 /* runs before paint: flag JS on, and decide whether the skate intro plays this visit */
 (function(){var d=document.documentElement;d.classList.replace("no-js","js");
@@ -231,15 +231,24 @@ setTimeout(function(){if(!window.__introRan)d.classList.remove("intro-on")},9000
       <div class="f"><label for="f-email">Reply email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="f-what">What do you want to feature?</label><textarea id="f-what" name="feature" rows="4" required placeholder="New drop, a wrap reveal, a fade transformation…"></textarea></div>
       <div class="f"><label for="f-link">Footage or social link <span class="opt">(optional)</span></label><input id="f-link" name="link" type="url" inputmode="url" placeholder="https://"></div>
-      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New preview request from the website">
+      <input type="hidden" name="_template" value="table">
       <button class="btn btn-red" type="submit" id="f-send">Send inquiry</button>
       <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
     </form>
 
     <div class="mailbox" id="mailbox" hidden>
-      <a class="btn btn-red btn-big" id="mail-link" href="#">Email me about a preview</a>
-      <p class="mail-addr">Opens your email app. Or write to <strong id="mail-addr"></strong></p>
-      <ul class="mail-inc">
+      <p class="mail-h" id="mail-h">Email me about a preview</p>
+      <div class="mail-btns">
+        <a class="btn btn-red mb" id="mb-gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+        <a class="btn btn-red mb" id="mb-outlook" href="#" target="_blank" rel="noopener">Outlook</a>
+        <a class="btn btn-red mb" id="mb-yahoo" href="#" target="_blank" rel="noopener">Yahoo</a>
+        <a class="btn btn-ghost mb" id="mb-app" href="#">Mail app</a>
+        <button class="btn btn-ghost mb" id="mb-copy" type="button">Copy address</button>
+      </div>
+      <p class="mail-addr">Pick the one you use. Each opens a new email to <strong id="mail-addr"></strong> with the details filled in. <span id="copy-status" role="status" aria-live="polite"></span></p>
+      <ul class="mail-inc" id="mail-inc">
         <li>Your name</li>
         <li>Your business or shop</li>
         <li>What you want to feature</li>
@@ -270,8 +279,8 @@ setTimeout(function(){if(!window.__introRan)d.classList.remove("intro-on")},9000
   </div>
 </footer>
 
-<script src="js/content.js?v=20261204b"></script>
-<script src="js/site.js?v=20261204b"></script>
-<script src="js/motion.js?v=20261204b"></script>
+<script src="js/content.js?v=20261204c"></script>
+<script src="js/site.js?v=20261204c"></script>
+<script src="js/motion.js?v=20261204c"></script>
 </body>
 </html>

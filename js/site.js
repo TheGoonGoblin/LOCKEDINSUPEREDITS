@@ -183,13 +183,26 @@
     pend.classList.remove("flag");
     $("#f-send").disabled = false;
 
+    if (emailReady) {
+      const to = C.email.trim();
+      const subj = "Preview request";
+      const body = "Name:\nBusiness or shop:\nWhat I want to feature:\nFootage or social link (optional):\n";
+      const q = (k, v) => k + "=" + encodeURIComponent(v);
+      $("#mb-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&" + [q("to", to), q("su", subj), q("body", body)].join("&");
+      $("#mb-outlook").href = "https://outlook.live.com/mail/0/deeplink/compose?" + [q("to", to), q("subject", subj), q("body", body)].join("&");
+      $("#mb-yahoo").href = "https://compose.mail.yahoo.com/?" + [q("to", to), q("subject", subj), q("body", body)].join("&");
+      $("#mb-app").href = "mailto:" + to + "?" + [q("subject", subj), q("body", body)].join("&");
+      $("#mail-addr").textContent = to;
+      mail.hidden = false;
+    }
     if (formReady) {
       form.hidden = false;
+      // with the form live, the email buttons become the backup option
+      $("#mail-h").textContent = "Or email me directly";
+      $("#mail-inc").hidden = true;
     } else if (emailReady) {
-      mail.hidden = false;
-      const body = "Name:\nBusiness or shop:\nWhat I want to feature:\nFootage or social link (optional):\n";
-      $("#mail-link").href = "mailto:" + C.email.trim() + "?subject=" + encodeURIComponent("Preview request") + "&body=" + encodeURIComponent(body);
-      $("#mail-addr").textContent = C.email.trim();
+      $("#mail-h").textContent = "Email me about a preview";
+      $("#mail-inc").hidden = false;
     } else if (!isPublic) {
       pend.hidden = false;
       pend.classList.add("flag");
@@ -206,6 +219,17 @@
       msg.textContent = "Inquiries are opening soon.";
     }
   }
+
+  $("#mb-copy").addEventListener("click", async () => {
+    const to = (S.contact && S.contact.email || "").trim();
+    const out = $("#copy-status");
+    try { await navigator.clipboard.writeText(to); out.textContent = "Copied."; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents($("#mail-addr"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      out.textContent = "Selected. Press copy.";
+    }
+  });
 
   function setStatus(text, kind) {
     const st = $("#f-status");
@@ -234,7 +258,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const email = form.email.value.trim();
       form.reset();
-      setStatus("Sent. I'll reply to " + email + ".", "ok");
+      setStatus("Sent! I'll reply to " + email + " soon.", "ok");
     } catch (err) {
       const fallback = has(C.email) && C.emailConfirmed === true ? " You can also email " + C.email.trim() + "." : "";
       setStatus("That didn't go through. Please try again." + fallback, "err");

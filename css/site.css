@@ -361,3 +361,14 @@ p{margin:0}
   .work-copy{display:contents}
 }
 @media(max-width:600px){.work-intro{align-items:stretch}.work-side .where{justify-content:flex-start}.part-load{width:84px}}
+
+/* contact: pick your email */
+.mail-h{font:400 clamp(26px,3vw,34px)/1 var(--disp);text-transform:uppercase}
+.mail-btns{display:flex;flex-wrap:wrap;gap:10px}
+.mail-btns .mb{min-height:48px;padding:12px 16px;font-size:19px}
+.mail-btns .btn-ghost{background:transparent;border-color:var(--paper);color:var(--paper)}
+.mail-btns .btn-ghost:hover{background:var(--paper);color:var(--grip)}
+.form:not([hidden])+.mailbox{margin-top:28px;transform:none;box-shadow:none;border-width:2px}
+.f-status.ok{color:#9fe870}
+#copy-status{font-weight:700;color:var(--paper)}
+@media(max-width:600px){.mail-btns .mb{flex:1 1 40%}}
