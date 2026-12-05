@@ -15,9 +15,9 @@ window.SITE = {
   /* ---------------- CONTACT (all contact details live here) ---------------- */
   contact: {
     // A public inquiry email you're OK showing on the site (NOT your personal Gmail).
-    email: "",
+    email: "lockedinsuperedits@gmail.com",
     // Set to true only after you've confirmed this email is OK to publish.
-    emailConfirmed: false,
+    emailConfirmed: true,
 
     // Optional: a form service URL (e.g. https://formspree.io/f/xxxxxxx).
     // When this is set AND endpointTested is true, the real form appears.
