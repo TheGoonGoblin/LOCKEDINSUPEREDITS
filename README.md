@@ -111,6 +111,9 @@ While in preview mode, the **See public view** link in the yellow bar shows exac
 
 ## 5. Where the site lives
 
+* After editing CSS or JS, bump the `?v=` number on the `<link>`/`<script>` tags in `index.html` so visitors don't get a cached old copy.
+
+
 * **Live site:** https://lockedinsuperedits.github.io, which is the `lockedinsuperedits/lockedinsuperedits.github.io` repo.
 * **Source:** this repo (`TheGoonGoblin/LOCKEDINSUPEREDITS`). Edit and push here.
 * The live repo runs a GitHub Action (`.github/workflows/deploy.yml`) every 30 minutes. It copies this repo and publishes it, so a push here goes live within about 30 minutes.
