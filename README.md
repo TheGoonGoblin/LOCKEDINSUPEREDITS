@@ -109,15 +109,13 @@ While in preview mode, the **See public view** link in the yellow bar shows exac
 
 ---
 
-## 5. Deploy (free)
+## 5. Where the site lives
 
-Any static host works. The easiest options:
-
-* **Netlify Drop**: drag this whole folder onto app.netlify.com/drop. You get a free `*.netlify.app` address straight away.
-* **Cloudflare Pages**: create a project, then upload the folder directly (no Git needed). You get a free `*.pages.dev` address, and it handles large traffic well.
-* **GitHub Pages**: push the folder to a repo and turn on Pages. Individual files must be under 100 MB.
-
-A custom domain is optional and can be added later in any of these. Nothing here buys a domain or publishes for you.
+* **Live site:** https://lockedinsuperedits.github.io, which is the `lockedinsuperedits/lockedinsuperedits.github.io` repo.
+* **Source:** this repo (`TheGoonGoblin/LOCKEDINSUPEREDITS`). Edit and push here.
+* The live repo runs a GitHub Action (`.github/workflows/deploy.yml`) every 30 minutes. It copies this repo and publishes it, so a push here goes live within about 30 minutes.
+* **To publish right away:** go to lockedinsuperedits.github.io → Actions → Deploy site → **Run workflow**.
+* **Heads-up:** GitHub pauses scheduled workflows in a repo that has had no commits for 60 days. If changes stop showing up, open that Actions tab and re-enable or run the workflow.
 
 ---
 
