@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked In Super Edits | Freelance Video Editor in NC</title>
+<meta name="description" content="Short-form video edits for streetwear shops, wrap shops, barbers, and other independent businesses around Lake Norman and Charlotte. Send your phone footage, get a private preview first.">
+<meta name="theme-color" content="#231b17">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Search / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Locked In Super Edits">
+<meta property="og:title" content="Locked In Super Edits | Freelance Video Editor in NC">
+<meta property="og:description" content="Your footage. My edit. Short-form video edits for independent shops around Lake Norman and Charlotte.">
+<meta property="og:image" content="https://thegoongoblin.github.io/LOCKEDINSUPEREDITS/og-image.png">
+<meta property="og:url" content="https://thegoongoblin.github.io/LOCKEDINSUPEREDITS/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/rig-body.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script>
+/* runs before paint: flag JS on, and decide whether the skate intro plays this visit */
+(function(){var d=document.documentElement;d.classList.replace("no-js","js");
+var seen=false;try{seen=sessionStorage.getItem("li-intro")==="1"}catch(e){}
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!seen&&!calm){d.classList.add("intro-on");
+/* failsafe: never let the intro trap the page if a script fails */
+setTimeout(function(){if(!window.__introRan)d.classList.remove("intro-on")},9000);}})();
+</script>
+</head>
+<body>
+
+<!-- ============ SKATE INTRO (plays once per visit, as long as the page actually needs to load) ============ -->
+<div class="intro" id="intro">
+  <p class="sr-only">Loading Locked In Super Edits</p>
+  <div class="intro-dots" aria-hidden="true"></div>
+  <img class="intro-logo" src="img/logo.webp" width="720" height="285" alt="">
+  <div class="intro-stage" aria-hidden="true">
+    <div class="rig intro-rig" id="intro-rig">
+      <img class="rig-wing rig-wl" src="img/rig-wing-l.webp" alt="">
+      <img class="rig-wing rig-wr" src="img/rig-wing-r.webp" alt="">
+      <img class="rig-body" src="img/rig-body.webp" width="656" height="600" alt="">
+      <span class="sparks"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="rail"><div class="rail-fill" id="intro-fill"></div><span class="post p1"></span><span class="post p2"></span><span class="post p3"></span></div>
+  </div>
+  <div class="intro-read" aria-hidden="true">
+    <p class="intro-word"><span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span></p>
+    <p class="intro-pct"><b id="intro-pct">0</b>%</p>
+  </div>
+  <p class="intro-tip" id="intro-tip" aria-hidden="true">Waxing the ledge…</p>
+  <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+  <div class="intro-wipe" aria-hidden="true"></div>
+</div>
+
+<!-- ============ SECTION LOADER (nav clicks) ============ -->
+<div class="wipe" id="wipe" aria-hidden="true">
+  <div class="wipe-inner">
+    <img class="wipe-rider" src="img/rider.webp" width="140" height="128" alt="">
+    <p class="wipe-label">Loading <span id="wipe-name">the work</span></p>
+    <div class="wipe-bar"><i id="wipe-fill"></i></div>
+  </div>
+</div>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="pbar" id="pbar" hidden>
+  <p><strong>Private preview.</strong> <span id="pbar-msg"></span></p>
+  <a href="#public-view" id="pbar-toggle">See public view</a>
+</div>
+
+<header class="top">
+  <a class="mark" href="#work"><img src="img/logo.webp" width="720" height="285" alt="Locked In Super Edits"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#work" data-part="the work">Work</a>
+    <a href="#edit" data-part="the lineup">What I Edit</a>
+    <a href="#how" data-part="the process">How It Works</a>
+    <a class="btn btn-red btn-sm" href="#contact" data-part="the contact">Get a Preview</a>
+  </nav>
+  <div class="ride" aria-hidden="true"><img class="ride-rider" src="img/rider.webp" width="140" height="128" alt=""></div>
+</header>
+
+<main id="main">
+
+<!-- ============ PART 1: THE WORK (first thing you see) ============ -->
+<section class="band paper work" id="work">
+  <div class="work-intro">
+    <div class="work-copy">
+      <p class="part" data-part><span class="part-n">Part 01</span><span class="part-t">The work</span><span class="part-load"><i></i><img src="img/rider.webp" width="140" height="128" alt=""></span></p>
+      <h1><span class="l1">Your footage.</span> <span class="l2">My edit.</span></h1>
+      <p class="lede">Short-form video edits for streetwear shops, wrap shops, barbers, and other independent businesses. Based in NC. Edited remotely.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#contact" data-part="the contact">Get a Preview</a>
+        <a class="btn btn-ink" href="#grid" id="watch">Watch My Work</a>
+      </div>
+    </div>
+    <div class="work-side">
+      <p class="where"><span>North Carolina</span><span>Lake Norman</span><span>Charlotte</span></p>
+      <a class="reel" id="reel" href="#grid" hidden><img src="img/watch-the-reel-badge.png" width="608" height="198" alt="Watch the reel"></a>
+      <p class="note">tap a tape ↓ sound's on when you hit play</p>
+    </div>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by category" hidden></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="work-empty" hidden>
+    <p>New edits are being cut right now. Want to see what your footage could look like? Ask for a private preview.</p>
+    <a class="btn btn-red" href="#contact">Get a Preview</a>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Rack pulls</span><span>Drop teasers</span><span>Wrap reveals</span><span>Before &amp; afters</span><span>Walkarounds</span><span>Fade transformations</span><span>Cut reveals</span><span>New arrivals</span>
+  <span>Rack pulls</span><span>Drop teasers</span><span>Wrap reveals</span><span>Before &amp; afters</span><span>Walkarounds</span><span>Fade transformations</span><span>Cut reveals</span><span>New arrivals</span>
+</div></div>
+
+<!-- ============ PART 2: WHAT I CAN EDIT ============ -->
+<section class="band paper edit" id="edit">
+  <div class="sec-head">
+    <p class="part" data-part><span class="part-n">Part 02</span><span class="part-t">The lineup</span><span class="part-load"><i></i><img src="img/rider.webp" width="140" height="128" alt=""></span></p>
+    <h2>What I can edit</h2>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <img class="stk" src="stickers/skate-deck.png" width="414" height="229" alt="">
+      <h3>Streetwear &amp; Vintage</h3>
+      <p>New arrivals, rack pulls, and drop teasers for tee shops, skate shops, and underground brands.</p>
+      <p class="idea"><span>Idea:</span> Rack-to-fit reveal. The hanger pull cuts straight to the fit on body.</p>
+    </article>
+    <article class="card">
+      <img class="stk" src="stickers/lightning-bolt.png" width="295" height="386" alt="">
+      <h3>Cars &amp; Wraps</h3>
+      <p>Wrap reveals, before-and-afters, and quick walkarounds for wrap shops, detailers, and independent dealers.</p>
+      <p class="idea"><span>Idea:</span> Squeegee-to-full-car reveal. One last pass on the vinyl, then the whole car.</p>
+    </article>
+    <article class="card">
+      <img class="stk" src="stickers/deck-star.png" width="352" height="346" alt="">
+      <h3>Barbers &amp; Local Shops</h3>
+      <p>Fades, transformations, and creative cut reveals that show off the detail in the work.</p>
+      <p class="idea"><span>Idea:</span> Before-to-after fade. The chair spin lands on the finished cut.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PART 3: FIRST REEL ============ -->
+<section class="band first" id="first-reel">
+  <div class="first-copy">
+    <p class="part part-dark" data-part><span class="part-n">Part 03</span><span class="part-t">The offer</span><span class="part-load"><i></i><img src="img/rider.webp" width="140" height="128" alt=""></span></p>
+    <h2>Try a private preview <span>first.</span></h2>
+    <p>Send me a few clips. I'll cut a short, private, watermarked preview. If you want the finished 15-second reel, your first simple edit is $50 and includes one round of notes. If you pass, no charge. The preview isn't for posting.</p>
+    <a class="btn btn-red" href="#contact" data-part="the contact">Get a Preview</a>
+  </div>
+  <div class="first-art">
+    <div class="rig ride-rig" id="ride-rig" aria-hidden="true">
+      <img class="rig-wing rig-wl" src="img/rig-wing-l.webp" alt="">
+      <img class="rig-wing rig-wr" src="img/rig-wing-r.webp" alt="">
+      <img class="rig-body" src="img/rig-body.webp" width="656" height="600" alt="">
+    </div>
+    <div class="price">
+      <img class="stk-padlock" src="stickers/star-padlock.png" width="299" height="327" alt="">
+      <p class="price-big">$50</p>
+      <p class="price-what">First simple edit · 15-second reel · one round of notes</p>
+      <p class="price-small">Custom motion graphics, longer edits, and multi-video projects are quoted separately.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 4: HOW IT WORKS ============ -->
+<section class="band paper how" id="how">
+  <div class="sec-head">
+    <p class="part" data-part><span class="part-n">Part 04</span><span class="part-t">The process</span><span class="part-load"><i></i><img src="img/rider.webp" width="140" height="128" alt=""></span></p>
+    <h2>How it works</h2>
+  </div>
+  <ol class="steps">
+    <li>
+      <span class="n" aria-hidden="true">1</span>
+      <h3>Send your clips</h3>
+      <p>Send a few phone clips and tell me what you want to feature.</p>
+    </li>
+    <li>
+      <span class="n" aria-hidden="true">2</span>
+      <h3>Get a private preview</h3>
+      <p>I'll send a private, watermarked preview.</p>
+      <p class="tag">Preview: watermarked, private, not for posting</p>
+    </li>
+    <li>
+      <span class="n" aria-hidden="true">3</span>
+      <h3>Approve and get the final</h3>
+      <p>If you want to move forward, approve the project and I'll finish the edit, then send the clean file after payment.</p>
+      <p class="tag tag-red">Final: clean, no watermark, ready to post</p>
+    </li>
+  </ol>
+</section>
+
+<div class="divider paper" aria-hidden="true"><img src="img/screenprint-section-divider.png" width="1440" height="112" alt=""></div>
+
+<!-- ============ ABOUT ============ -->
+<section class="band paper about" id="about">
+  <div class="about-head">
+    <h2>About</h2>
+    <img class="stk-cam" src="stickers/camcorder.png" width="386" height="264" alt="">
+  </div>
+  <p>I'm Caleb, a freelance video editor in NC. I like bold cuts, clean timing, and edits that make the detail worth watching. Send me what you've got and I'll tell you what I'd cut.</p>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+
+<!-- ============ PART 5: CONTACT ============ -->
+<section class="band contact" id="contact">
+  <div class="contact-head">
+    <p class="part part-dark" data-part><span class="part-n">Part 05</span><span class="part-t">The contact</span><span class="part-load"><i></i><img src="img/rider.webp" width="140" height="128" alt=""></span></p>
+    <h2>Let's cut <span>something.</span></h2>
+    <img class="stk-chain" src="stickers/chain-link.png" width="375" height="170" alt="">
+    <p>Tell me about your shop and what you want to show off. I'll reply about a private preview.</p>
+  </div>
+
+  <div class="contact-body">
+    <div class="pending" id="pending" hidden>
+      <p id="pending-msg">Inquiries are opening soon.</p>
+    </div>
+
+    <form class="form" id="form" novalidate hidden>
+      <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="f-shop">Business or shop</label><input id="f-shop" name="business" autocomplete="organization" required></div>
+      <div class="f"><label for="f-email">Reply email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="f-what">What do you want to feature?</label><textarea id="f-what" name="feature" rows="4" required placeholder="New drop, a wrap reveal, a fade transformation…"></textarea></div>
+      <div class="f"><label for="f-link">Footage or social link <span class="opt">(optional)</span></label><input id="f-link" name="link" type="url" inputmode="url" placeholder="https://"></div>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-red" type="submit" id="f-send">Send inquiry</button>
+      <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="mailbox" id="mailbox" hidden>
+      <a class="btn btn-red btn-big" id="mail-link" href="#">Email me about a preview</a>
+      <p class="mail-addr">Opens your email app. Or write to <strong id="mail-addr"></strong></p>
+      <ul class="mail-inc">
+        <li>Your name</li>
+        <li>Your business or shop</li>
+        <li>What you want to feature</li>
+        <li>A footage or social link, if you have one</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CREDITS ============ -->
+<footer class="foot band">
+  <div class="credits">
+    <p class="cr-h">Credits</p>
+    <dl>
+      <div><dt>Filmed by</dt><dd>You, on your phone</dd></div>
+      <div><dt>Edited by</dt><dd>Caleb Gonzalez</dd></div>
+      <div><dt>Shop</dt><dd>Locked In Super Edits</dd></div>
+      <div><dt>Based in</dt><dd>North Carolina</dd></div>
+      <div><dt>Cutting for</dt><dd>Lake Norman &amp; Charlotte</dd></div>
+    </dl>
+  </div>
+  <div class="foot-end">
+    <img class="foot-logo" src="img/logo.webp" width="720" height="285" alt="Locked In Super Edits" loading="lazy">
+    <ul class="socials" id="socials"></ul>
+    <a class="back" href="#work">Back to the top ↑</a>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>
